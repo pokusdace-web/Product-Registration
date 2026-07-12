@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Registry Hub</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-area">
+            <img src="download.jpg" alt="Local System Logo" class="header-logo">
+            <h1>Product Registry </h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><button id="theme-toggle" onclick="toggleTheme()">🌓 Switch Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dashboard-grid">
+        <article class="form-section">
+            <h2>Register New Item</h2>
+            <p>Enter local store inventory parameters below to shoe the central ledger.</p>
+            
+            <form id="profile-form" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="user-name">Item Name:</label>
+                    <input type="text" id="user-name" required placeholder="Leather Jacket">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-age">Stock Quantity:</label>
+                    <input type="number" id="user-age" required min="1" max="120" placeholder="15">
+                </div>
+
+                <div class="form-group">
+                    <label for="user-race">Supplier Region:</label>
+                    <input type="text" id="user-race" required placeholder="International Warehouse">
+                </div>
+
+                <div class="form-group">
+                    <label for="user-color">Tag Colour:</label>
+                    <select id="user-color" required>
+                        <option value="">-- Select a Colour --</option>
+                        <option value="#ADD8E6">Light Blue</option>
+                        <option value="#90EE90">Light Green</option>
+                        <option value="#F08080">Light Coral</option>
+                        <option value="#E6E6FA">Lavender</option>
+                        <option value="#FFE4E1">Misty Rose</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-role">Product Category (API):</label>
+                    <select id="user-role" required>
+                        <option value="">Loading categories from API...</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submit-btn">Add to Inventory</button>
+            </form>
+        </article>
+
+        <aside class="table-section">
+            <h2>Active Inventory Matrix</h2>
+            <p>Click any row below to instantly sample its theme color background.</p>
+            
+            <div class="table-scroll-wrapper">
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Stock Qty</th>
+                            <th>Supplier Region</th>
+                            <th>Tag Colour</th>
+                            <th>Product Category</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <img src="download.jpg" alt="Online Source Verification" class="online-img">
+            <p>&copy; 2026 Inventory Portal. System initialization validated via <code>localStorage.setItem()</code>.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
